@@ -1,0 +1,25 @@
+---
+description: German clock time for Persian speakers — halb drei is 2:30, not 3:30. Deterministic say/parse/check with Persian explanations.
+globs:
+alwaysApply: false
+---
+
+# German clock time (Persian speakers)
+
+- **halb N = half an hour BEFORE N**: halb drei = 2:30, halb vier = 3:30.
+  Persian «دو و نیم» counts past the hour; German counts toward the next.
+  :25/:35 anchor on halb too: fünf vor halb vier = 3:25,
+  fünf nach halb vier = 3:35.
+- Viertel nach drei = 3:15; Viertel vor vier = 3:45.
+  dreiviertel vier is regional (south/east) — recognise, don't default to it.
+- Formal/timetable style is 24-hour: vierzehn Uhr zwanzig, never halb/Viertel.
+- One o'clock: **ein Uhr**; elsewhere **eins** (halb eins, fünf nach eins).
+- No Uhr after halb/Viertel: halb drei, not halb drei Uhr.
+- Appointments: **um** drei Uhr. am = days (am Montag),
+  in = duration (in einer Stunde). Uhr = clock, Stunde = duration.
+- 12-hour phrases are ambiguous (halb drei = 02:30 or 14:30) — ask for
+  context instead of silently choosing.
+- Never convert from memory when the bundled engine is available:
+  `python3 skills/deutsch-time-fa/scripts/deutsch_time_fa.py say|parse|check|explain …`
+  (zero-dependency Python stdlib). Report checker rule IDs DTM-01..DTM-10
+  with their Persian messages; never auto-fix a meaning mismatch (DTM-08).
